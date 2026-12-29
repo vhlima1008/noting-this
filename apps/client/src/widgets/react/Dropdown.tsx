@@ -11,6 +11,7 @@ import { isMobile, isNarrowLayout, onNarrowLayoutChange } from "../../services/u
 import type * as DropdownPopups from "./DropdownPopups";
 import { useBodyClass, useUniqueName } from "./hooks/dom";
 import { useTooltip } from "./hooks/tooltip";
+import Icon from "./Icon";
 import type { PopupProps } from "./Popup";
 
 type DataAttributes = {
@@ -453,7 +454,7 @@ function DropdownToggle({
                     }
                 }}
             >
-                {icon && <span className={clsx("bx", icon)} aria-hidden="true" />}
+                {icon && <Icon icon={clsx("bx", icon)} aria-hidden="true" />}
                 {text}
                 {menuArrow && <span className="bx bx-chevron-down tn-dropdown-arrow" aria-hidden="true" />}
                 <span className="caret" />

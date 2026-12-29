@@ -6,19 +6,21 @@ import { useRef } from "preact/hooks";
 
 import { isMobile } from "../../services/utils";
 import { useStaticTooltip } from "./hooks/tooltip";
+import { getLucideName, LucideGlyph } from "./LucideGlyph";
 
 interface IconProps extends Pick<HTMLAttributes<HTMLSpanElement>,
-    "className" | "onClick" | "title" | "style" | "role" | "aria-label"> {
+    "className" | "onClick" | "title" | "style" | "role" | "aria-label" | "aria-hidden"> {
     icon?: string;
     className?: string;
 }
 
 export default function Icon({ icon, className, ...restProps }: IconProps) {
+    const lucide = getLucideName(icon);
     return (
         <span
-            class={clsx(icon ?? "bx bx-empty", className, "tn-icon")}
+            class={clsx(icon ?? "bx bx-empty", className, "tn-icon", lucide && "tn-lucide-host")}
             {...restProps}
-        />
+        >{lucide && <LucideGlyph name={lucide} />}</span>
     );
 }
 
@@ -38,6 +40,7 @@ interface TooltipIconProps extends Omit<IconProps, "title"> {
 
 /** An {@link Icon} that shows a Bootstrap tooltip on hover/focus instead of a native `title`. */
 export function TooltipIcon({ icon, className, tooltip, tooltipPosition, tooltipClass, ...restProps }: TooltipIconProps) {
+    const lucide = getLucideName(icon);
     const ref = useRef<HTMLSpanElement>(null);
     useStaticTooltip(ref, {
         title: tooltip,
@@ -51,8 +54,8 @@ export function TooltipIcon({ icon, className, tooltip, tooltipPosition, tooltip
     return (
         <span
             ref={ref}
-            class={clsx(icon ?? "bx bx-empty", className, "tn-icon")}
+            class={clsx(icon ?? "bx bx-empty", className, "tn-icon", lucide && "tn-lucide-host")}
             {...restProps}
-        />
+        >{lucide && <LucideGlyph name={lucide} />}</span>
     );
 }

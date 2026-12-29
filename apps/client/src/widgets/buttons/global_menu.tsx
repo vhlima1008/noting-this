@@ -7,6 +7,7 @@ import { useRef } from "preact/hooks";
 import { t } from "../../services/i18n";
 import Dropdown from "../react/Dropdown";
 import { useStaticTooltip } from "../react/hooks/tooltip";
+import Icon from "../react/Icon";
 import { preloadLazyModule, useLazyModule } from "../react/LazyComponent";
 
 export default function GlobalMenu({ isHorizontalLayout }: { isHorizontalLayout: boolean }) {
@@ -16,8 +17,8 @@ export default function GlobalMenu({ isHorizontalLayout }: { isHorizontalLayout:
     return (
         <Dropdown
             className="global-menu"
-            buttonClassName={`global-menu-button ${isHorizontalLayout ? "bx bx-menu" : ""}`} noSelectButtonStyle iconAction hideToggleArrow
-            text={isHorizontalLayout ? undefined : <VerticalLayoutIcon logoRef={logoRef} />}
+            buttonClassName="global-menu-button" noSelectButtonStyle iconAction hideToggleArrow
+            text={isHorizontalLayout ? <Icon icon="bx bx-menu" /> : <VerticalLayoutIcon logoRef={logoRef} />}
             mobileBackdrop
             buttonProps={PRELOAD_ITEMS_PROPS}
         >

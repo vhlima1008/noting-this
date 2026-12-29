@@ -114,7 +114,9 @@ export default defineConfig(() => ({
     optimizeDeps: {
         include: [
             "ckeditor5",
-            "mathlive"
+            "mathlive",
+            "lucide-preact",
+            "motion/react"
         ]
     },
     build: {
@@ -171,6 +173,9 @@ export default defineConfig(() => ({
                 // package's CommonJS build with no named exports. Bundling it applies Vite's interop.
                 inline: [
                     "@fullcalendar/rrule",
+                    // Lucide Animated uses Motion through the app's preact/compat alias.
+                    "motion",
+                    "framer-motion",
                     // Univer's components and the React libraries under them run on preact/compat
                     // in the app, so specs bundle them to apply the same `react` alias.
                     /@univerjs\/design/,

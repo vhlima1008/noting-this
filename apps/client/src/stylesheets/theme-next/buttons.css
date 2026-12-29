@@ -26,6 +26,20 @@ button.ck.ck-button.ck-ai-assistant-form__icon-action {
     }
 }
 
+button.btn.btn-primary {
+    --cmd-button-background-color: var(--primary-button-background, #0075de);
+    --cmd-button-text-color: var(--primary-button-text, white);
+    --cmd-button-hover-background-color: var(--primary-button-hover-background, #0069c7);
+    --cmd-button-hover-text-color: var(--cmd-button-text-color);
+    --cmd-button-icon-color: currentColor;
+    --cmd-button-keyboard-shortcut-background: #00000026;
+    --cmd-button-keyboard-shortcut-color: var(--cmd-button-text-color);
+
+    &:active {
+        --cmd-button-background-color: var(--primary-button-pressed-background, #005bab);
+    }
+}
+
 button.btn.btn-sm.tn-low-profile {
     display: inline-flex;
     align-items: center;
@@ -97,7 +111,7 @@ button.btn.btn-sm span.tn-icon,
 button.btn.btn-success span.tn-icon {
     color: var(--cmd-button-icon-color);
     margin-inline-end: 0.35em;
-    font-size: 1.2em;
+    font-size: 1em;
 }
 
 /* An icon with no label beside it is the whole of the button, and the spacing above would only push
@@ -156,7 +170,7 @@ button.btn.btn-success kbd {
     --icon-button-hover-background: var(--tab-close-button-hover-background);
     --icon-button-hover-color: var(--tab-close-button-hover-color);
     --icon-button-size: 24px;
-    --icon-button-icon-ratio: 0.8;
+    --icon-button-icon-ratio: 0.625;
 
     border-radius: 50%;
 }
@@ -226,7 +240,7 @@ button.btn.btn-success kbd {
 
     .icon-action {
         --icon-button-size: 28px;
-        --icon-button-icon-ratio: .75;
+        --icon-button-icon-ratio: .6;
         width: calc(var(--icon-button-size) * 1.25);
     }
 }

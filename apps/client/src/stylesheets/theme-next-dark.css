@@ -12,32 +12,52 @@
      */
 
     --theme-style: dark;
+
+    --dark-canvas: #080809;
+    --dark-sidebar: #0f1012;
+    --dark-surface: #15161a;
+    --dark-tab-surface: #191d22;
+    --dark-tab-hover: #1c2127;
+    --dark-hover: #ffffff09;
+    --dark-selected: #ffffff13;
+    --dark-divider: #ffffff14;
+    --dark-border: #ffffff20;
+    --dark-ink: #efeeec;
+    --dark-muted: #aaa8a5;
+    --dark-accent: #9bc8f5;
+    --dark-accent-fill: #9bc8f524;
+    --primary-button-background: #89b9e8;
+    --primary-button-hover-background: var(--dark-accent);
+    --primary-button-pressed-background: #76a5d4;
+    --primary-button-text: #0c1826;
+    --dropdown-backdrop-filter: none;
+    --tooltip-backdrop-filter: none;
     --native-titlebar-background: #00000000;
     --window-background-color-bgfx: transparent; /* When background effects enabled */
 
-    --main-background-color: #242424;
-    --main-text-color: #ccc;
+    --main-background-color: var(--dark-canvas);
+    --main-text-color: var(--dark-ink);
     --handwriting-ink-color: #e6e6e6;
-    --main-border-color: #454545;
-    --subtle-border-color: #313131;
-    --dropdown-border-color: #404040;
-    --dropdown-shadow-opacity: 0.6;
+    --main-border-color: var(--dark-border);
+    --subtle-border-color: var(--dark-divider);
+    --dropdown-border-color: var(--main-border-color);
+    --dropdown-shadow-opacity: 0.18;
     --dropdown-item-icon-destructive-color: #d58477;
     --form-error-text-color: #ff8a80;
     --contextual-help-icon-color: #7fd2ef;
 
-    --accented-background-color: #555;
+    --accented-background-color: var(--dark-surface);
 
-    --tool-dialog-background-color: #262626;
-    --tool-dialog-shadow-color: black;
+    --tool-dialog-background-color: var(--modal-background-color);
+    --tool-dialog-shadow-color: var(--modal-shadow-color);
 
     --button-text-color: currentColor;
 
-    --cmd-button-background-color: #ffffff28;
+    --cmd-button-background-color: var(--dark-selected);
     --cmd-button-text-color: #ffffffc2;
-    --cmd-button-hover-background-color: #ffffff37;
+    --cmd-button-hover-background-color: #ffffff24;
     --cmd-button-hover-text-color: white;
-    --cmd-button-shadow-color: #00000080;
+    --cmd-button-shadow-color: transparent;
     --cmd-button-icon-color: white;
     --cmd-button-keyboard-shortcut-background: #0000004d;
     --cmd-button-keyboard-shortcut-color: white;
@@ -46,10 +66,10 @@
     --low-profile-button-active-background-color: #ffffff2c;
     --low-profile-button-active-color: white;
 
-    --button-group-background-color: #00000051;
-    --button-group-active-button-background-color: #4f4f4f;
+    --button-group-background-color: var(--dark-canvas);
+    --button-group-active-button-background-color: var(--dark-selected);
     --button-group-active-button-color: white;
-    --button-group-active-button-shadow-color: #000000;
+    --button-group-active-button-shadow-color: transparent;
 
     --icon-button-color: currentColor;
     --icon-button-hover-background: var(--hover-item-background-color);
@@ -60,17 +80,18 @@
     --opaque-icon-button-hover-background-color: #868686b2;
     --opaque-icon-button-hover-color: var(--icon-button-hover-color);
 
-    --muted-text-color: #bbb;
+    --muted-text-color: var(--dark-muted);
 
-    --input-background-color: #ffffff12;
-    --input-text-color: #ffffffc7;
-    --input-placeholder-color: #b7b7b782;
+    --input-border-color: var(--main-border-color);
+    --input-background-color: var(--dark-surface);
+    --input-text-color: var(--dark-ink);
+    --input-placeholder-color: var(--dark-muted);
     --input-selection-background: gray;
     --input-selection-text-color: white;
-    --input-hover-background: #ffffff1f;
+    --input-hover-background: #1b1d22;
     --input-hover-color: var(--input-text-color);
-    --input-focus-outline-color: #ffffff57;
-    --input-focus-background: #ffffff1f;
+    --input-focus-outline-color: var(--dark-accent);
+    --input-focus-background: var(--input-background-color);
     --input-focus-color: white;
 
     --input-action-button-color: #c6c6c6;
@@ -86,102 +107,102 @@
     --select-arrow-svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='transparent' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>");
     --select-group-heading-text-color: gray;
 
-    --link-color: #95c3d9;
-    --link-hover-background: #75c2e324;
+    --link-color: var(--dark-accent);
+    --link-hover-background: #9bc8f518;
     --link-hover-color: var(--link-color);
-    --link-selection-outline-color: #75c2e385;
+    --link-selection-outline-color: var(--dark-accent);
 
-    --hover-item-text-color: #efefef;
-    --hover-item-background-color: #ffffff16;
+    --hover-item-text-color: var(--main-text-color);
+    --hover-item-background-color: var(--dark-hover);
     --hover-item-border-color: transparent;
 
-    --active-item-text-color: var(--left-pane-text-color);
-    --active-item-background-color: #777;
+    --active-item-text-color: var(--main-text-color);
+    --active-item-background-color: var(--dark-selected);
     --active-item-border-color: transparent;
 
     --new-tab-button-background: #fff0;
     --new-tab-button-color: #ffffff96;
-    --new-tab-button-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
-    --new-tab-button-hover-background: #fff3;
+    --new-tab-button-shadow: none;
+    --new-tab-button-hover-background: var(--dark-hover);
     --new-tab-button-hover-color: white;
 
-    --menu-text-color: #e3e3e3;
-    --menu-background-color: #222222d9;
-    --menu-background-color-no-backdrop: #1b1b1b;
-    --menu-item-icon-color: #8c8c8c;
+    --menu-text-color: var(--main-text-color);
+    --menu-background-color: var(--dark-surface);
+    --menu-background-color-no-backdrop: var(--dark-surface);
+    --menu-item-icon-color: var(--muted-text-color);
     --menu-item-disabled-opacity: 0.5;
     --menu-item-keyboard-shortcut-color: #ffffff8f;
     --menu-item-arrow-color: #ffffffa3;
-    --menu-item-delimiter-color: #ffffff1c;
-    --menu-item-group-header-color: #ffffff91;
+    --menu-item-delimiter-color: var(--subtle-border-color);
+    --menu-item-group-header-color: var(--muted-text-color);
     --menu-section-background-color: #fefefe08;
 
-    --glass-background: #26262699;
+    --glass-background: var(--dark-surface);
     --glass-edge-color: #ffffff1f;
     --glass-highlight-color: #ffffff2e;
 
-    --grouped-background-color: #161616;
-    --grouped-card-background-color: #2c2c2e;
+    --grouped-background-color: var(--main-background-color);
+    --grouped-card-background-color: var(--modal-background-color);
     --menu-submenu-mobile-background-color: rgba(0, 0, 0, 0.15);
 
     --modal-backdrop-color: #000;
-    --modal-shadow-color: rgba(0, 0, 0, .5);
-    --modal-border-color: #ffffff23;
-    --modal-background-color: #262626;
-    --modal-title-color: gray;
+    --modal-shadow-color: #0000002e;
+    --modal-border-color: var(--main-border-color);
+    --modal-background-color: var(--dark-surface);
+    --modal-title-color: var(--main-text-color);
     --modal-control-button-background: #ffffff2b;
     --modal-control-button-color: #cbcbcb;
     --modal-control-button-hover-color: white;
     --modal-control-button-hover-background: #ffffff45;
     --modal-close-button-hover-background: var(--tab-close-button-hover-background);
-    --modal-footer-background: #ffffff08;
-    --modal-footer-color: #ffffff7a;
+    --modal-footer-background: var(--dark-sidebar);
+    --modal-footer-color: var(--muted-text-color);
 
-    --toast-background: #4d4d4dc2;
+    --toast-background: var(--dark-surface);
     --toast-text-color: #e1e1e1;
     --toast-close-button-background: #ffffff33;
 
     --quick-search-background: #ffffff12;
-    --quick-search-color: #ffffff52;
+    --quick-search-color: var(--muted-text-color);
     --quick-search-hover-background: #ffffff1f;
-    --quick-search-focus-border: #80808095;
+    --quick-search-focus-border: var(--input-focus-outline-color);
     --quick-search-focus-background: #ffffff1f;
     --quick-search-focus-color: white;
     --quick-search-result-content-background: #0000004d;
     --quick-search-result-highlight-color: #a4d995;
     --quick-search-result-fuzzy-highlight-color: #efb075;
 
-    --left-pane-collapsed-border-color: #0009;
-    --left-pane-background-color: #1f1f1f;
-    --left-pane-text-color: #aaaaaa;
-    --left-pane-icon-color: #c5c5c5;
-    --left-pane-item-hover-background: #ffffff0d;
-    --left-pane-item-selected-background: #ffffff25;
-    --left-pane-item-selected-color: #dfdfdf;
-    --left-pane-item-selected-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
-    --left-pane-item-action-button-background: #ffffff73;
-    --left-pane-item-action-button-color: black;
-    --left-pane-item-action-button-hover-background: #ffffffad;
-    --left-pane-item-action-button-hover-shadow: 2px 2px 3px rgba(0, 0, 0, 0.15);
-    --left-pane-item-selected-action-button-hover-shadow: 2px 2px 10px rgba(0, 0, 0, 0.25);
+    --left-pane-collapsed-border-color: var(--subtle-border-color);
+    --left-pane-background-color: var(--dark-sidebar);
+    --left-pane-text-color: var(--main-text-color);
+    --left-pane-icon-color: var(--muted-text-color);
+    --left-pane-item-hover-background: var(--dark-hover);
+    --left-pane-item-selected-background: var(--dark-accent-fill);
+    --left-pane-item-selected-color: var(--main-text-color);
+    --left-pane-item-selected-shadow: none;
+    --left-pane-item-action-button-background: var(--dark-hover);
+    --left-pane-item-action-button-color: var(--main-text-color);
+    --left-pane-item-action-button-hover-background: var(--dark-selected);
+    --left-pane-item-action-button-hover-shadow: none;
+    --left-pane-item-selected-action-button-hover-shadow: none;
 
     /* Deprecated: now local variables in #launcher, with the values dependent on the current layout. */
     --launcher-pane-background-color: unset;
     --launcher-pane-text-color: unset;
 
-    --launcher-pane-vert-background-color: #1a1a1a;
-    --launcher-pane-vert-text-color: #909090;
+    --launcher-pane-vert-background-color: var(--dark-sidebar);
+    --launcher-pane-vert-text-color: var(--muted-text-color);
     --launcher-pane-vert-button-hover-color: #ffffff;
-    --launcher-pane-vert-button-hover-background: #ffffff1c;
-    --launcher-pane-vert-button-hover-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+    --launcher-pane-vert-button-hover-background: var(--dark-hover);
+    --launcher-pane-vert-button-hover-shadow: none;
     --launcher-pane-vert-button-focus-outline-color: var(--input-focus-outline-color);
     --launcher-pane-vert-background-color-bgfx: #00000026; /* When background effects enabled */
 
-    --launcher-pane-horiz-border-color: rgb(22, 22, 22);
-    --launcher-pane-horiz-background-color: #282828;
-    --launcher-pane-horiz-text-color: #b8b8b8;
+    --launcher-pane-horiz-border-color: var(--subtle-border-color);
+    --launcher-pane-horiz-background-color: var(--dark-canvas);
+    --launcher-pane-horiz-text-color: var(--muted-text-color);
     --launcher-pane-horiz-button-hover-color: #ffffff;
-    --launcher-pane-horiz-button-hover-background: #ffffff1c;
+    --launcher-pane-horiz-button-hover-background: var(--dark-hover);
     --launcher-pane-horiz-button-hover-shadow: unset;
     --launcher-pane-horiz-button-focus-outline-color: var(--input-focus-outline-color);
     --launcher-pane-horiz-background-color-bgfx: #ffffff17; /* When background effects enabled */
@@ -196,9 +217,9 @@
     --center-pane-vert-layout-background-color-bgfx: #0c0c0c69;
     --center-pane-horiz-layout-background-color-bgfx: #1e1e1ec7;
 
-    --right-pane-heading-color: gray;
-    --right-pane-peek-background: #303030dc;
-    --left-pane-peek-background: #1f1f1fdc;
+    --right-pane-heading-color: var(--muted-text-color);
+    --right-pane-peek-background: var(--dark-surface);
+    --left-pane-peek-background: var(--dark-sidebar);
 
     --peek-pane-backdrop-color: #00000032;
     --peek-pane-shadow-color: #000000a8;
@@ -206,30 +227,30 @@
     --root-background: var(--left-pane-background-color);
 
     --gutter-color: transparent;
-    --gutter-hover-color: #626262;
+    --gutter-hover-color: var(--dark-hover);
 
-    --tab-close-button-hover-background: #a45353;
+    --tab-close-button-hover-background: var(--dark-selected);
     --tab-close-button-hover-color: white;
 
-    --active-tab-background-color: #ffffff1c;
-    --active-tab-hover-background-color: var(--active-tab-background-color);
-    --active-tab-icon-color: #a9a9a9;
-    --active-tab-text-color: #ffffffcd;
-    --active-tab-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2), -1px -1px 3px rgba(0, 0, 0, 0.4);
+    --active-tab-background-color: var(--dark-tab-surface);
+    --active-tab-hover-background-color: var(--dark-tab-hover);
+    --active-tab-icon-color: var(--dark-accent);
+    --active-tab-text-color: var(--main-text-color);
+    --active-tab-shadow: inset 0 0 0 1px #ffffff0e;
     --active-tab-dragging-shadow: var(--active-tab-shadow), 0 0 20px rgba(0, 0, 0, 0.4);
 
     --inactive-tab-background-color: transparent;
-    --inactive-tab-hover-background-color: #ffffff0f;
-    --inactive-tab-text-color: #7c7c7c;
+    --inactive-tab-hover-background-color: #16181b;
+    --inactive-tab-text-color: var(--muted-text-color);
 
     --alert-bar-background: #6b6b6b3b;
 
     --badge-background-color: #ffffff1a;
     --badge-text-color: var(--muted-text-color);
 
-    --note-icon-background-color: #444444;
+    --note-icon-background-color: #ffffff14;
     --note-icon-color: #d4d4d4;
-    --note-icon-hover-background-color: #555555;
+    --note-icon-hover-background-color: #ffffff22;
 
     --promoted-attribute-card-background-color: #ffffff21;
     --promoted-attribute-card-shadow: none;
@@ -241,11 +262,11 @@
 
     --right-pane-background-color: var(--main-background-color);
     --right-pane-background-color-bgfx: #0c0c0c24; /* Only for the vertical layout */
-    --right-pane-item-hover-background: #ffffff26;
+    --right-pane-item-hover-background: var(--dark-hover);
     --right-pane-item-hover-color: white;
 
-    --bottom-panel-background-color: #11111180;
-    --bottom-panel-title-bar-background-color: #3F3F3F80;
+    --bottom-panel-background-color: var(--dark-sidebar);
+    --bottom-panel-title-bar-background-color: var(--dark-surface);
 
     --status-bar-border-color: #ffffff17;
 
@@ -258,7 +279,7 @@
     --scroll-rail-highlight-lightness: 65%;
     --scroll-rail-highlight-gray-color: #a6a6a6;
 
-    --selection-background-color: #3399FF70;
+    --selection-background-color: #9bc8f54a;
 
     --mermaid-theme: dark;
 
@@ -296,8 +317,8 @@
     --search-literal-color: #e0a85c;
     --search-bracket-color: #8a94a0;
 
-    --card-background-color: #ffffff12;
-    --card-background-hover-color: #ffffff20;
+    --card-background-color: var(--dark-surface);
+    --card-background-hover-color: #ffffff10;
     --card-border-color: transparent;
     --card-box-shadow: none;
 
@@ -319,16 +340,14 @@
     --timeline-connector-active-color: #545454;
     --timeline-connector-hover-blend-mode: exclusion;
 
-    --tooltip-background-color: rgba(67, 67, 67, 0.86);
+    --tooltip-background-color: #1c1e23;
     --tooltip-foreground-color: #ffffffeb;
     --tooltip-shadow-color: rgba(0, 0, 0, 0.4);
     --tooltip-kbd-color: white;
     --tooltip-kbd-background: #ffffff32;
     --tooltip-kbd-border: #00000060;
 
-    /* Translucent, as the app's other tooltips are: the theme frosts every tooltip
-       (`--tooltip-backdrop-filter`), and an opaque colour here is a blur with nothing behind it. */
-    --note-tooltip-background-color: #3d3d3dd9;
+    --note-tooltip-background-color: var(--tooltip-background-color);
 
     --help-background-color: var(--menu-background-color);
     --help-card-background: var(--card-background-color);
@@ -418,6 +437,99 @@
 /*
  * Dark color scheme tweaks
  */
+
+/* Let the document lead while keeping its surrounding controls easy to find. */
+body.desktop .note-split.type-text .inline-title {
+    padding-block-start: clamp(24px, 5vh, 56px);
+    padding-block-end: 12px;
+}
+
+.note-split.type-text .inline-title > .inline-title-row {
+    gap: clamp(8px, 2cqi, 14px);
+
+    .note-icon-widget {
+        --note-icon-size: clamp(18px, 4cqi, 24px);
+        --note-icon-container-padding-size: 6px;
+    }
+
+    .note-title-caption {
+        min-width: 0;
+    }
+
+    .note-title-widget {
+        --note-title-size: clamp(24px, 5.5cqi, 38px);
+    }
+
+    input.note-title {
+        font-weight: 650;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+    }
+
+    .title-details {
+        color: var(--muted-text-color);
+        font-size: 0.75rem;
+        line-height: 1.4;
+        opacity: 1;
+    }
+}
+
+.title-row.note-split-title:not(.hide-title) {
+    border-bottom-color: var(--subtle-border-color);
+}
+
+#right-pane .card-header-title {
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+:is(#left-pane, .tree-popup-sidebar) .tree-actions:hover,
+:is(#left-pane, .tree-popup-sidebar) .tree-actions::after {
+    backdrop-filter: none;
+}
+
+/* Keep the tab strip flat, with a quiet surface around the active title. */
+:root body.desktop .tab-row-widget .note-tab .note-tab-wrapper {
+    border-radius: 8px;
+    transition:
+        background-color 180ms ease-out,
+        border-color 180ms ease-out,
+        box-shadow 180ms ease-out,
+        color 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root body.desktop .tab-row-widget .note-tab .note-tab-wrapper {
+        transition: none;
+    }
+}
+
+body.layout-horizontal:not(.background-effects) {
+    --active-tab-background-color: var(--dark-tab-surface);
+    --active-tab-hover-background-color: var(--dark-tab-hover);
+}
+
+body.desktop.layout-horizontal .tab-row-widget .note-tab[active] .note-tab-wrapper {
+    border-color: transparent;
+    box-shadow: var(--active-tab-shadow);
+}
+
+body.desktop .tab-row-widget .note-tab-close {
+    color: var(--muted-text-color);
+}
+
+body.desktop .tab-row-widget .note-tab:hover .note-tab-close,
+body.desktop .tab-row-widget .note-tab-close:focus-visible {
+    color: var(--main-text-color);
+}
+
+.gutter.gutter-horizontal {
+    box-shadow: inset 1px 0 var(--subtle-border-color);
+}
+
+.gutter.gutter-vertical {
+    box-shadow: inset 0 1px var(--subtle-border-color);
+}
 
 #left-pane .fancytree-node.tinted,
 .nested-note-list-item.use-note-color,
