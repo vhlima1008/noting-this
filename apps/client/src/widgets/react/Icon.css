@@ -11,7 +11,7 @@
     }
 }
 
-:root .tn-lucide-host::before {
+:root .tn-lucide-host:has(> .tn-lucide-glyph[data-loaded="true"])::before {
     content: none;
 }
 
@@ -31,6 +31,10 @@
         width: 1em;
         height: 1em;
     }
+}
+
+.tn-lucide-glyph:not([data-loaded="true"]) {
+    display: none;
 }
 
 :root .icon-action.tn-lucide-host > .tn-lucide-glyph {

@@ -1,111 +1,72 @@
-import {
-    Bug, CirclePlus, Contrast, Cpu, Database, Folder, Info, LogOut, MonitorUp,
-    PanelLeft, PanelRightOpen, RectangleHorizontal, Share2, Shield, Smartphone,
-    SquareChevronRight, Star, Trash2, WifiOff
-} from "lucide-preact";
+/**
+ * Icon modules are loaded only after an icon is actually used. Keeping these as
+ * dynamic imports prevents the animated icon set and Motion from blocking app startup.
+ */
+export const iconLoaders = {
+    "bx-adjust": () => import("./sun-moon").then((module) => module.SunMoonIcon),
+    "bx-arrow-back": () => import("./arrow-left").then((module) => module.ArrowLeftIcon),
+    "bx-bell": () => import("./bell").then((module) => module.BellIcon),
+    "bx-bookmark": () => import("./bookmark").then((module) => module.BookmarkIcon),
+    "bx-calendar": () => import("./calendar-days").then((module) => module.CalendarDaysIcon),
+    "bx-calendar-star": () => import("./calendar-check").then((module) => module.CalendarCheckIcon),
+    "bx-check": () => import("./check").then((module) => module.CheckIcon),
+    "bx-check-shield": () => import("./shield-check").then((module) => module.ShieldCheckIcon),
+    "bx-chevron-left": () => import("./chevron-left").then((module) => module.ChevronLeftIcon),
+    "bx-chevron-right": () => import("./chevron-right").then((module) => module.ChevronRightIcon),
+    "bx-chevrons-left": () => import("./panel-left-close").then((module) => module.PanelLeftCloseIcon),
+    "bx-cog": () => import("./settings").then((module) => module.SettingsIcon),
+    "bx-copy": () => import("./copy").then((module) => module.CopyIcon),
+    "bx-expand-alt": () => import("./maximize").then((module) => module.MaximizeIcon),
+    "bx-file-blank": () => import("./file-text").then((module) => module.FileTextIcon),
+    "bx-folder-open": () => import("./folder-open").then((module) => module.FolderOpenIcon),
+    "bx-help-circle": () => import("./circle-help").then((module) => module.CircleHelpIcon),
+    "bx-hide": () => import("./eye-off").then((module) => module.EyeOffIcon),
+    "bx-history": () => import("./history").then((module) => module.HistoryIcon),
+    "bx-left-arrow-alt": () => import("./arrow-left").then((module) => module.ArrowLeftIcon),
+    "bx-link-external": () => import("./external-link").then((module) => module.ExternalLinkIcon),
+    "bx-loader-alt": () => import("./loader-circle").then((module) => module.LoaderCircleIcon),
+    "bx-lock-alt": () => import("./lock").then((module) => module.LockIcon),
+    "bx-menu": () => import("./menu").then((module) => module.MenuIcon),
+    "bx-message-square-dots": () => import("./message-square").then((module) => module.MessageSquareIcon),
+    "bx-microphone": () => import("./mic").then((module) => module.MicIcon),
+    "bx-palette": () => import("./palette").then((module) => module.PaletteIcon),
+    "bx-pie-chart-alt-2": () => import("./chart-pie").then((module) => module.ChartPieIcon),
+    "bx-plus": () => import("./plus").then((module) => module.PlusIcon),
+    "bx-receipt": () => import("./receipt").then((module) => module.ReceiptIcon),
+    "bx-refresh": () => import("./refresh-cw").then((module) => module.RefreshCWIcon),
+    "bx-right-arrow-alt": () => import("./arrow-right").then((module) => module.ArrowRightIcon),
+    "bx-search": () => import("./search").then((module) => module.SearchIcon),
+    "bx-search-alt": () => import("./search").then((module) => module.SearchIcon),
+    "bx-send": () => import("./send").then((module) => module.SendIcon),
+    "bx-time": () => import("./clock").then((module) => module.ClockIcon),
+    "bx-wifi": () => import("./wifi").then((module) => module.WifiIcon),
+    "bx-x": () => import("./x").then((module) => module.XIcon),
+    "bxs-chevron-left": () => import("./chevron-left").then((module) => module.ChevronLeftIcon),
+    "bxs-chevron-right": () => import("./chevron-right").then((module) => module.ChevronRightIcon),
+    "bxs-network-chart": () => import("./waypoints").then((module) => module.WaypointsIcon),
 
-import { ArrowLeftIcon } from "./arrow-left";
-import { ArrowRightIcon } from "./arrow-right";
-import { BellIcon } from "./bell";
-import { BookmarkIcon } from "./bookmark";
-import { CalendarCheckIcon } from "./calendar-check";
-import { CalendarDaysIcon } from "./calendar-days";
-import { ChartPieIcon } from "./chart-pie";
-import { CheckIcon } from "./check";
-import { ChevronLeftIcon } from "./chevron-left";
-import { ChevronRightIcon } from "./chevron-right";
-import { CircleHelpIcon } from "./circle-help";
-import { ClockIcon } from "./clock";
-import { CopyIcon } from "./copy";
-import { ExternalLinkIcon } from "./external-link";
-import { EyeOffIcon } from "./eye-off";
-import { FileTextIcon } from "./file-text";
-import { FolderOpenIcon } from "./folder-open";
-import { HistoryIcon } from "./history";
-import { LoaderCircleIcon } from "./loader-circle";
-import { LockIcon } from "./lock";
-import { MaximizeIcon } from "./maximize";
-import { MenuIcon } from "./menu";
-import { MessageSquareIcon } from "./message-square";
-import { MicIcon } from "./mic";
-import { PaletteIcon } from "./palette";
-import { PanelLeftCloseIcon } from "./panel-left-close";
-import { PlusIcon } from "./plus";
-import { ReceiptIcon } from "./receipt";
-import { RefreshCWIcon } from "./refresh-cw";
-import { SearchIcon } from "./search";
-import { SendIcon } from "./send";
-import { SettingsIcon } from "./settings";
-import { ShieldCheckIcon } from "./shield-check";
-import { SunMoonIcon } from "./sun-moon";
-import { WaypointsIcon } from "./waypoints";
-import { WifiIcon } from "./wifi";
-import { XIcon } from "./x";
-
-export const animatedIcons = {
-    "bx-adjust": SunMoonIcon,
-    "bx-arrow-back": ArrowLeftIcon,
-    "bx-bell": BellIcon,
-    "bx-bookmark": BookmarkIcon,
-    "bx-calendar": CalendarDaysIcon,
-    "bx-calendar-star": CalendarCheckIcon,
-    "bx-check": CheckIcon,
-    "bx-check-shield": ShieldCheckIcon,
-    "bx-chevron-left": ChevronLeftIcon,
-    "bx-chevron-right": ChevronRightIcon,
-    "bx-chevrons-left": PanelLeftCloseIcon,
-    "bx-cog": SettingsIcon,
-    "bx-copy": CopyIcon,
-    "bx-expand-alt": MaximizeIcon,
-    "bx-file-blank": FileTextIcon,
-    "bx-folder-open": FolderOpenIcon,
-    "bx-help-circle": CircleHelpIcon,
-    "bx-hide": EyeOffIcon,
-    "bx-history": HistoryIcon,
-    "bx-left-arrow-alt": ArrowLeftIcon,
-    "bx-link-external": ExternalLinkIcon,
-    "bx-loader-alt": LoaderCircleIcon,
-    "bx-lock-alt": LockIcon,
-    "bx-menu": MenuIcon,
-    "bx-message-square-dots": MessageSquareIcon,
-    "bx-microphone": MicIcon,
-    "bx-palette": PaletteIcon,
-    "bx-pie-chart-alt-2": ChartPieIcon,
-    "bx-plus": PlusIcon,
-    "bx-receipt": ReceiptIcon,
-    "bx-refresh": RefreshCWIcon,
-    "bx-right-arrow-alt": ArrowRightIcon,
-    "bx-search": SearchIcon,
-    "bx-search-alt": SearchIcon,
-    "bx-send": SendIcon,
-    "bx-time": ClockIcon,
-    "bx-wifi": WifiIcon,
-    "bx-x": XIcon,
-    "bxs-chevron-left": ChevronLeftIcon,
-    "bxs-chevron-right": ChevronRightIcon,
-    "bxs-network-chart": WaypointsIcon,
+    // These have no animated variant, so load only the relevant Lucide glyph on demand.
+    "bx-bug-alt": () => import("lucide-preact").then((module) => module.Bug),
+    "bx-chevron-right-square": () => import("lucide-preact").then((module) => module.SquareChevronRight),
+    "bx-chip": () => import("lucide-preact").then((module) => module.Cpu),
+    "bx-data": () => import("lucide-preact").then((module) => module.Database),
+    "bx-dock-right": () => import("lucide-preact").then((module) => module.PanelRightOpen),
+    "bx-folder": () => import("lucide-preact").then((module) => module.Folder),
+    "bx-info-circle": () => import("lucide-preact").then((module) => module.Info),
+    "bx-log-out": () => import("lucide-preact").then((module) => module.LogOut),
+    "bx-mobile": () => import("lucide-preact").then((module) => module.Smartphone),
+    "bx-plus-circle": () => import("lucide-preact").then((module) => module.CirclePlus),
+    "bx-rectangle": () => import("lucide-preact").then((module) => module.RectangleHorizontal),
+    "bx-share-alt": () => import("lucide-preact").then((module) => module.Share2),
+    "bx-shield": () => import("lucide-preact").then((module) => module.Shield),
+    "bx-shield-quarter": () => import("lucide-preact").then((module) => module.Shield),
+    "bx-sidebar": () => import("lucide-preact").then((module) => module.PanelLeft),
+    "bx-star": () => import("lucide-preact").then((module) => module.Star),
+    "bx-trash": () => import("lucide-preact").then((module) => module.Trash2),
+    "bx-trash-alt": () => import("lucide-preact").then((module) => module.Trash2),
+    "bx-wifi-off": () => import("lucide-preact").then((module) => module.WifiOff),
+    "bx-window-open": () => import("lucide-preact").then((module) => module.MonitorUp),
+    "bxs-yin-yang": () => import("lucide-preact").then((module) => module.Contrast),
 };
 
-export const staticIcons = {
-    "bx-bug-alt": Bug,
-    "bx-chevron-right-square": SquareChevronRight,
-    "bx-chip": Cpu,
-    "bx-data": Database,
-    "bx-dock-right": PanelRightOpen,
-    "bx-folder": Folder,
-    "bx-info-circle": Info,
-    "bx-log-out": LogOut,
-    "bx-mobile": Smartphone,
-    "bx-plus-circle": CirclePlus,
-    "bx-rectangle": RectangleHorizontal,
-    "bx-share-alt": Share2,
-    "bx-shield": Shield,
-    "bx-shield-quarter": Shield,
-    "bx-sidebar": PanelLeft,
-    "bx-star": Star,
-    "bx-trash": Trash2,
-    "bx-trash-alt": Trash2,
-    "bx-wifi-off": WifiOff,
-    "bx-window-open": MonitorUp,
-    "bxs-yin-yang": Contrast,
-};
+export type IconName = keyof typeof iconLoaders;

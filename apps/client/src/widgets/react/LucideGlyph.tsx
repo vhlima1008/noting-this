@@ -1,22 +1,24 @@
-import { useEffect, useRef } from "preact/hooks";
+import { ComponentType } from "preact";
+import { useEffect, useRef, useState } from "preact/hooks";
 
-import { animatedIcons, staticIcons } from "./lucide-animated/registry";
-
-const icons = { ...staticIcons, ...animatedIcons };
-type IconName = keyof typeof icons;
+import { IconName, iconLoaders } from "./lucide-animated/registry";
 
 export function getLucideName(classes?: string): IconName | undefined {
-    return classes?.split(/\s+/).find((name): name is IconName => Object.hasOwn(icons, name));
+    return classes?.split(/\s+/).find((name): name is IconName => Object.hasOwn(iconLoaders, name));
 }
 
 export function LucideGlyph({ name }: { name: IconName }) {
     const host = useRef<HTMLSpanElement>(null);
     const animation = useRef<{ startAnimation(): void; stopAnimation(): void }>(null);
-    const Animated = Object.hasOwn(animatedIcons, name) ? animatedIcons[name as keyof typeof animatedIcons] : undefined;
+    const [ Icon, setIcon ] = useState<ComponentType<any> | null>(null);
+    const loadIcon = () => {
+        if (Icon) return;
+        void iconLoaders[name]().then((icon) => setIcon(() => icon));
+    };
 
     useEffect(() => {
         const element = host.current;
-        if (!element || !Animated) return;
+        if (!element) return;
 
         // Hover anywhere on the action, including the label and the button padding.
         const trigger = element.closest("button, a, .dropdown-item, [role=menuitem], .note-new-tab, .note-tab-close") ?? element;
@@ -24,6 +26,7 @@ export function LucideGlyph({ name }: { name: IconName }) {
         const enter = (event: Event) => {
             if ((event as PointerEvent).pointerType === "touch") return;
             if (event.type === "focusin" && !trigger.matches(":focus-visible") && !trigger.querySelector(":focus-visible")) return;
+            loadIcon();
             if (!reducedMotion?.matches) animation.current?.startAnimation();
         };
         const leave = () => animation.current?.stopAnimation();
@@ -39,12 +42,11 @@ export function LucideGlyph({ name }: { name: IconName }) {
             trigger.removeEventListener("focusout", leave);
             reducedMotion?.removeEventListener("change", leave);
         };
-    }, [ Animated ]);
+    }, [ name, Icon ]);
 
-    const Static = staticIcons[name as keyof typeof staticIcons];
     return (
-        <span ref={host} class="tn-lucide-glyph" aria-hidden="true" data-lucide={name}>
-            {Animated ? <Animated ref={animation} size={24} /> : <Static size={24} strokeWidth={1.75} />}
+        <span ref={host} class="tn-lucide-glyph" aria-hidden="true" data-lucide={name} data-loaded={Boolean(Icon)}>
+            {Icon && <Icon ref={animation} size={20} strokeWidth={1.75} />}
         </span>
     );
 }
