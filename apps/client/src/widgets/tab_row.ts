@@ -1,5 +1,6 @@
 import type { Tooltip } from "bootstrap";
 import Draggabilly, { type MoveVector } from "draggabilly";
+import { h, render } from "preact";
 
 import appContext, { type CommandListenerData, type CommandNames, type EventData, type WindowPosition } from "../components/app_context.js";
 import type NoteContext from "../components/note_context.js";
@@ -15,6 +16,7 @@ import utils from "../services/utils.js";
 import BasicWidget from "./basic_widget.js";
 import { setupHoldContextMenu } from "./hold_context_menu.js";
 import { attachTooltip, getTooltipInstance } from "./react/hooks/tooltip.js";
+import { LucideGlyph } from "./react/LucideGlyph.js";
 import { setupHorizontalScrollViaWheel } from "./widget_utils.js";
 
 const isDesktop = utils.isDesktop();
@@ -37,13 +39,13 @@ const TAB_TPL = `
     <div class="note-tab-icon"></div>
     <div class="note-tab-title"></div>
     <div class="note-tab-pin-indicator bx bx-pin" aria-label="${t("tab_row.unpin_tab")}"></div>
-    <div class="note-tab-close bx bx-x" aria-label="${t("tab_row.close_tab")}"></div>
+    <div class="note-tab-close" aria-label="${t("tab_row.close_tab")}"></div>
   </div>
 </div>`;
 
 const CONTAINER_ANCHOR_TPL = `<div class="tab-row-container-anchor"></div>`;
 
-const NEW_TAB_BUTTON_TPL = `<div class="note-new-tab" data-trigger-command="openNewTab" aria-label="${t("tab_row.add_new_tab")}">+</div>`;
+const NEW_TAB_BUTTON_TPL = `<div class="note-new-tab" data-trigger-command="openNewTab" aria-label="${t("tab_row.add_new_tab")}"></div>`;
 const FILLER_TPL = `<div class="tab-row-filler"></div>`;
 
 const TAB_ROW_TPL = `
@@ -94,9 +96,14 @@ const TAB_ROW_TPL = `
         flex: 0 0 ${NEW_TAB_WIDTH}px;
         height: ${NEW_TAB_WIDTH}px;
         padding: 1px;
-        font-size: 24px;
+        font-size: 16px;
         cursor: pointer;
         box-sizing: border-box;
+    }
+
+    .note-new-tab > .tn-lucide-glyph,
+    .note-tab-close > .tn-lucide-glyph {
+        pointer-events: none;
     }
 
     .note-new-tab:hover {
@@ -386,8 +393,9 @@ export default class TabRowWidget extends BasicWidget {
     private $filler!: JQuery<HTMLElement>;
     private $newTab!: JQuery<HTMLElement>;
     private updateScrollTimeout: ReturnType<typeof setTimeout> | undefined;
-    /** Disposes of the tooltips of each tab, or stops them waiting for Bootstrap to load. */
-    private tabTooltipDetachers = new WeakMap<Element, () => void>();
+    /** Disposes of each tab’s tooltips and close icon. */
+    private tabControlDetachers = new WeakMap<Element, () => void>();
+    private detachNewTabIcon?: () => void;
 
     private newTabOuterWidth: number = 0;
     private scrollButtonsOuterWidth: number = 0;
@@ -696,16 +704,19 @@ export default class TabRowWidget extends BasicWidget {
             delay: { show: 500, hide: 0 }
         });
 
-        const detachClose = attachTooltip($tab.find(".note-tab-close")[0], {
+        const closeButton = $tab.find(".note-tab-close")[0];
+        const detachCloseIcon = mountTabIcon(closeButton, "bx-x");
+        const detachClose = attachTooltip(closeButton, {
             title: t("tab_row.close_tab"),
             trigger: "hover",
             placement: "bottom",
             container: "body",
             delay: { show: 500, hide: 0 }
         });
-        this.tabTooltipDetachers.set($tab[0], () => {
+        this.tabControlDetachers.set($tab[0], () => {
             detachTitle();
             detachClose();
+            detachCloseIcon();
         });
 
         this.cleanUpPreviouslyDraggedTabs();
@@ -800,8 +811,8 @@ export default class TabRowWidget extends BasicWidget {
         const tabEl = this.getTabById(ntxId)[0];
 
         if (tabEl) {
-            this.tabTooltipDetachers.get(tabEl)?.();
-            this.tabTooltipDetachers.delete(tabEl);
+            this.tabControlDetachers.get(tabEl)?.();
+            this.tabControlDetachers.delete(tabEl);
             tabEl.parentNode?.removeChild(tabEl);
             this.cleanUpPreviouslyDraggedTabs();
             this.layoutTabs();
@@ -1003,9 +1014,15 @@ export default class TabRowWidget extends BasicWidget {
         this.layoutTabs();
     }
 
+    cleanup() {
+        this.tabEls.forEach(tab => this.tabControlDetachers.get(tab)?.());
+        this.detachNewTabIcon?.();
+    }
+
     setupNewButton() {
         this.$newTab = $(NEW_TAB_BUTTON_TPL);
         this.$widget.append(this.$newTab);
+        this.detachNewTabIcon = mountTabIcon(this.$newTab[0], "bx-plus");
 
         attachTooltip(this.$newTab[0], {
             html: true,
@@ -1339,4 +1356,16 @@ export default class TabRowWidget extends BasicWidget {
             }
         }
     }
+}
+
+function mountTabIcon(container: HTMLElement, name: "bx-plus" | "bx-x") {
+    let disposed = false;
+    // Legacy widgets can be created inside a Preact render. Mount the icon afterward.
+    queueMicrotask(() => {
+        if (!disposed) render(h(LucideGlyph, { name }), container);
+    });
+    return () => {
+        disposed = true;
+        render(null, container);
+    };
 }

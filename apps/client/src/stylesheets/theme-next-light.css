@@ -15,20 +15,20 @@
     --native-titlebar-background: #ffffff00;
     --window-background-color-bgfx: transparent; /* When background effects enabled */
 
-    --main-background-color: white;
-    --main-text-color: black;
-    --main-border-color: #dbdbdb;
-    --subtle-border-color: rgba(0, 0, 0, 0.1);
-    --dropdown-border-color: #ccc;
-    --dropdown-shadow-opacity: 0.2;
+    --main-background-color: #f6f5f4;
+    --main-text-color: #171615;
+    --main-border-color: #e6e6e6;
+    --subtle-border-color: var(--main-border-color);
+    --dropdown-border-color: var(--main-border-color);
+    --dropdown-shadow-opacity: 0.08;
     --dropdown-item-icon-destructive-color: #de4027;
     --form-error-text-color: #b3261e;
     --contextual-help-icon-color: #004382;
 
-    --accented-background-color: #f5f5f5;
+    --accented-background-color: #eeecea;
 
     --tool-dialog-background-color: white;
-    --tool-dialog-shadow-color: #00000070;
+    --tool-dialog-shadow-color: var(--modal-shadow-color);
 
     --button-text-color: currentColor;
 
@@ -59,17 +59,18 @@
     --opaque-icon-button-hover-background-color: #cbcbcbd7;
     --opaque-icon-button-hover-color: var(--icon-button-hover-color);
 
-    --muted-text-color: #666;
+    --muted-text-color: #615d59;
 
-    --input-background-color: #00000012;
+    --input-border-color: #ddd;
+    --input-background-color: #fff;
     --input-text-color: black;
-    --input-placeholder-color: #06060682;
+    --input-placeholder-color: #615d59;
     --input-selection-background: gray;
     --input-selection-text-color: white;
-    --input-hover-background: #00000020;
+    --input-hover-background: #faf9f8;
     --input-hover-color: black;
-    --input-focus-outline-color: #00000063;
-    --input-focus-background: #ffffff80;
+    --input-focus-outline-color: #0075de;
+    --input-focus-background: var(--input-background-color);
     --input-focus-color: #000;
 
     --input-action-button-color: #575757;
@@ -81,17 +82,17 @@
     --select-arrow-svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='transparent' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>");
     --select-group-heading-text-color: gray;
 
-    --link-color: #0076af;
-    --link-hover-background: #3c7fa017;
+    --link-color: #0069c7;
+    --link-hover-background: #0075de12;
     --link-hover-color: var(--link-color);
     --link-selection-outline-color: #95c3d9db;
 
     --hover-item-text-color: black;
-    --hover-item-background-color: #0000001a;
+    --hover-item-background-color: #00000009;
     --hover-item-border-color: transparent;
 
     --active-item-text-color: var(--left-pane-text-color);
-    --active-item-background-color: #ddd;
+    --active-item-background-color: #00000012;
     --active-item-border-color: transparent;
 
     --menu-text-color: #272727;
@@ -109,12 +110,12 @@
     --glass-edge-color: #0000001f;
     --glass-highlight-color: #ffffffcc;
 
-    --grouped-background-color: #f2f2f7;
+    --grouped-background-color: var(--main-background-color);
     --grouped-card-background-color: white;
 
     --modal-backdrop-color: #7c7c7c;
-    --modal-shadow-color: #00000033;
-    --modal-border-color: #797979;
+    --modal-shadow-color: #00000014;
+    --modal-border-color: var(--main-border-color);
     --modal-background-color: white;
     --modal-title-color: gray;
     --modal-footer-background: #00000008;
@@ -135,13 +136,13 @@
     --quick-search-result-fuzzy-highlight-color: #e47b19;
 
     --left-pane-collapsed-border-color: #0000000d;
-    --left-pane-background-color: #f2f2f2;
-    --left-pane-text-color: #383838;
+    --left-pane-background-color: #eeecea;
+    --left-pane-text-color: #31302e;
     --left-pane-icon-color: currentColor;
-    --left-pane-item-hover-background: rgba(0, 0, 0, 0.032);
-    --left-pane-item-selected-background: white;
+    --left-pane-item-hover-background: var(--hover-item-background-color);
+    --left-pane-item-selected-background: var(--active-item-background-color);
     --left-pane-item-selected-color: black;
-    --left-pane-item-selected-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    --left-pane-item-selected-shadow: none;
     --left-pane-item-action-button-background: rgba(0, 0, 0, 0.11);
     --left-pane-item-action-button-color: var(--left-pane-text-color);
     --left-pane-item-action-button-hover-background: white;
@@ -152,7 +153,7 @@
     --launcher-pane-background-color: unset;
     --launcher-pane-text-color: unset;
 
-    --launcher-pane-vert-background-color: #e8e8e8;
+    --launcher-pane-vert-background-color: var(--left-pane-background-color);
     --launcher-pane-vert-text-color: #000000bd;
     --launcher-pane-vert-button-hover-color: black;
     --launcher-pane-vert-button-hover-background: white;
@@ -160,8 +161,8 @@
     --launcher-pane-vert-button-focus-outline-color: var(--input-focus-outline-color);
     --launcher-pane-vert-background-color-bgfx: #00000009; /* When background effects enabled */
 
-    --launcher-pane-horiz-border-color: rgba(0, 0, 0, 0.1);
-    --launcher-pane-horiz-background-color: #fafafa;
+    --launcher-pane-horiz-border-color: var(--main-border-color);
+    --launcher-pane-horiz-background-color: var(--main-background-color);
     --launcher-pane-horiz-button-hover-color: black;
     --launcher-pane-horiz-button-hover-background: var(--icon-button-hover-background);
     --launcher-pane-horiz-button-hover-shadow: unset;
@@ -197,7 +198,7 @@
     --active-tab-hover-background-color: var(--active-tab-background-color);
     --active-tab-icon-color: gray;
     --active-tab-text-color: black;
-    --active-tab-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1), -1px -1px 3px rgba(0, 0, 0, 0.05);
+    --active-tab-shadow: 0 1px 2px #00000008, 0 3px 8px #0000000a;
     --active-tab-dragging-shadow: var(--active-tab-shadow), 0 0 20px rgba(0, 0, 0, 0.1);
 
     --inactive-tab-background-color: transparent;

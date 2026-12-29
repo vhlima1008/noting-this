@@ -56,7 +56,7 @@ textarea,
 .tn-input-field {
     outline: 3px solid transparent;
     outline-offset: 6px;
-    border: unset;
+    border: 1px solid var(--input-border-color);
     border-radius: var(--bs-border-radius);
     background: var(--input-background-color);
     color: var(--input-text-color);

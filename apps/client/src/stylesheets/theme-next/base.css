@@ -31,6 +31,10 @@
 :root {
     color-scheme: var(--theme-style);
 
+    --dropdown-box-shadow:
+        0 1px 3px rgba(0, 0, 0, calc(var(--dropdown-shadow-opacity) / 2)),
+        0 6px 18px rgba(0, 0, 0, var(--dropdown-shadow-opacity));
+
     --suggestion-active-text-color: var(--hover-item-text-color);
     --suggestion-active-background-color: var(--hover-item-background-color);
     /* Match `ul.ck.ck-list button.ck-button` and `--ck-editor-popup-padding` in `notes/text.css`. */
@@ -54,12 +58,12 @@
     --left-pane-item-selected-shadow-size: 2px;
 
     --launcher-pane-vert-size: 58px;
-    --launcher-pane-vert-icon-size: 24px;
+    --launcher-pane-vert-icon-size: 18px;
     --launcher-pane-vert-button-margin: 6px;
     --launcher-pane-vert-button-gap: 3px;
 
     --launcher-pane-horiz-size: 54px;
-    --launcher-pane-horiz-icon-size: 20px;
+    --launcher-pane-horiz-icon-size: 16px;
     --launcher-pane-horiz-button-margin: 8px;
     --launcher-pane-horiz-button-gap: 3px;
 
@@ -102,7 +106,7 @@
     --help-backdrop-blur: 10px;
 
     --icon-button-size: 32px;
-    --icon-button-icon-ratio: 0.65;
+    --icon-button-icon-ratio: 0.5;
 
     --opaque-icon-button-backdrop-filter: blur(32px) saturate(1000%);
 

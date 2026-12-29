@@ -10,3 +10,33 @@
         fill: currentColor;
     }
 }
+
+:root .tn-lucide-host:has(> .tn-lucide-glyph[data-loaded="true"])::before {
+    content: none;
+}
+
+.tn-lucide-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+
+    & > span {
+        display: flex;
+    }
+
+    & svg {
+        display: block;
+        width: 1em;
+        height: 1em;
+    }
+}
+
+.tn-lucide-glyph:not([data-loaded="true"]) {
+    display: none;
+}
+
+:root .icon-action.tn-lucide-host > .tn-lucide-glyph {
+    font-size: calc(var(--icon-button-size) * var(--icon-button-icon-ratio));
+}

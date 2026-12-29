@@ -352,6 +352,7 @@
 /src/widgets/react/IconPickerButton.tsx
 /src/widgets/react/LazyComponent.css
 /src/widgets/react/LazyComponent.tsx
+/src/widgets/react/LucideGlyph.tsx
 /src/widgets/react/Menu.css
 /src/widgets/react/NoItems.css
 /src/widgets/react/NoItems.tsx
@@ -380,6 +381,7 @@
 /src/widgets/react/hooks/shortcuts.ts
 /src/widgets/react/hooks/tooltip.ts
 /src/widgets/react/hooks/tree.ts
+/src/widgets/react/lucide-animated/registry.ts
 /src/widgets/react/menu_context.ts
 /src/widgets/react/modal_focustrap.ts
 /src/widgets/react/open_popups.ts

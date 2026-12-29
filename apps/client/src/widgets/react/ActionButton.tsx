@@ -8,6 +8,7 @@ import keyboard_actions from "../../services/keyboard_actions";
 import { formatShortcut, joinShortcut } from "../../services/keyboard_shortcut_display";
 import { isMobile } from "../../services/utils";
 import { getTooltipInstance, useStaticTooltip } from "./hooks/tooltip";
+import { getLucideName, LucideGlyph } from "./LucideGlyph";
 import { useCommandTrigger } from "./react_utils";
 
 export interface ActionButtonProps extends Pick<
@@ -85,6 +86,7 @@ export default function ActionButton({ text, icon, className, triggerCommand, sh
         }
     }, [triggerCommand]);
 
+    const lucide = typeof icon === "string" ? getLucideName(icon) : undefined;
     return <button
         ref={buttonRef}
         // An action button is driven by its onClick — it must never act as a form's
@@ -94,7 +96,7 @@ export default function ActionButton({ text, icon, className, triggerCommand, sh
         type="button"
         class={clsx(
             className, noIconActionClass ? "btn" : "icon-action", typeof icon === "string" && icon,
-            frame && "btn btn-primary", { disabled, active }
+            frame && "btn btn-primary", lucide && "tn-lucide-host", { disabled, active }
         )}
         onClick={triggerOwnCommand}
         // Only where the tooltip that would otherwise carry it has been declined: elsewhere the
@@ -103,6 +105,6 @@ export default function ActionButton({ text, icon, className, triggerCommand, sh
         disabled={disabled}
         {...restProps}
     >
-        {typeof icon !== "string" && icon}
+        {lucide ? <LucideGlyph name={lucide} /> : typeof icon !== "string" && icon}
     </button>;
 }

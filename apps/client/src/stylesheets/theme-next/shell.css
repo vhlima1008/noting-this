@@ -310,6 +310,12 @@ body.layout-horizontal > .horizontal {
 
 #launcher-pane button.global-menu-button {
     --hover-item-background-color: transparent;
+    font-size: var(--launcher-pane-icon-size);
+}
+
+#launcher-pane button.global-menu-button > svg {
+    width: 24px;
+    height: 24px;
 }
 
 /*
@@ -540,7 +546,7 @@ body .mobile-bottom-menu .calendar-dropdown-widget .calendar-time {
     position: absolute;
     bottom: 0;
     inset-inline-end: 0;
-    font-size: 14px;
+    font-size: 11px;
     content: "\eb4a";
     font-family: "boxicons";
     transform: translateX(25%);
@@ -566,7 +572,10 @@ body[dir=rtl] :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.protected
 }
 
 :is(#left-pane, .tree-popup-sidebar) .fancytree-custom-icon {
-    margin-top: 0; /* Use this to align the icon with the tree view item's caption */
+    margin-top: 0;
+    width: 1.2em;
+    height: 1.2em;
+    font-size: 1em;
     color: var(--custom-color, var(--left-pane-icon-color));
 }
 
@@ -743,7 +752,7 @@ body.mobile .tab-row-container {
 
 .tab-row-container .toggle-button {
     --icon-button-size: 30px;
-    --icon-button-icon-ratio: .6;
+    --icon-button-icon-ratio: .5;
 
     margin: 3px 6px auto 8px !important;
 }
@@ -931,7 +940,8 @@ body.layout-horizontal div.tab-row-widget div.note-tab div.note-tab-wrapper {
 }
 
 :root .tab-row-widget .note-tab .note-tab-icon {
-    padding-inline-end: 5px; /* The gap between the icon and the title */
+    padding-inline-end: 5px;
+    font-size: 0.875em;
 }
 
 .tab-row-widget .note-tab[active] .note-tab-icon {
@@ -977,7 +987,7 @@ body.layout-vertical .tab-row-widget-is-sorting .note-tab.note-tab-is-dragging .
 .tab-row-widget .note-new-tab {
     position: relative;
     margin-inline-start: 3px;
-    color: transparent; /* Prevent the original "+" from being displayed */
+    color: var(--new-tab-button-color);
 }
 
 .tab-row-widget .note-new-tab {
@@ -1009,33 +1019,17 @@ body.layout-vertical .tab-row-widget-is-sorting .note-tab.note-tab-is-dragging .
         box-shadow 100ms ease-in;
 }
 
-.tab-row-widget .note-new-tab::after {
-    /* The "X" icon */
-    display: flex;
-    position: absolute;
-    content: "\ebc0";
-    inset-inline-start: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    align-items: center;
-    justify-content: center;
-    font-family: boxicons;
-    font-size: calc(var(--new-tab-button-size) * 0.75);
-    color: var(--new-tab-button-color);
-    transition:
-        color 300ms ease-out,
-        transform 300ms ease-in;
-    will-change: transform;
+.tab-row-widget .note-new-tab > .tn-lucide-glyph {
+    position: relative;
+    font-size: calc(var(--new-tab-button-size) * 0.6);
 }
 
-.tab-row-widget .note-new-tab:hover::after {
+.tab-row-widget .note-new-tab:hover {
     color: var(--new-tab-button-hover-color);
-    transition: color 100ms ease-in;
 }
 
-.tab-row-widget .note-new-tab:active:before,
-.tab-row-widget .note-new-tab:active:after {
+.tab-row-widget .note-new-tab:active::before,
+.tab-row-widget .note-new-tab:active > .tn-lucide-glyph {
     transform: scale(0.85);
     transition: transform 75ms ease-out;
 }
